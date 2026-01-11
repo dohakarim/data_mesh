@@ -1,0 +1,204 @@
+{
+  "project": {
+    "name": "CEEDS Data Mesh",
+    "version": "1.0.0",
+    "environment": "production",
+    "description": "Energy transition data mesh for CEEDS"
+  },
+  
+  "apis": {
+    "production": {
+      "name": "Production Domain API",
+      "host": "0.0.0.0",
+      "port": 8001,
+      "description": "Electricity production data service"
+    },
+    "consumption": {
+      "name": "Consumption Domain API",
+      "host": "0.0.0.0",
+      "port": 8002,
+      "description": "Energy consumption data service"
+    },
+    "emissions": {
+      "name": "Emissions Domain API",
+      "host": "0.0.0.0",
+      "port": 8003,
+      "description": "Gas emissions data service"
+    }
+  },
+  
+  "monitoring": {
+    "freshness_threshold_days": 30,
+    "min_completeness_pct": 80,
+    "min_health_score": 70,
+    "sla_availability_pct": 99.5,
+    "alert_recipients": [
+      "admin@datamesh.local",
+      "owner@production.local"
+    ],
+    "slack_webhook": null,
+    "email_enabled": false,
+    "check_frequency": "hourly",
+    "schedule": {
+      "daily_check": "09:00",
+      "weekly_report": {
+        "day": "monday",
+        "time": "09:00"
+      }
+    }
+  },
+  
+  "governance": {
+    "rbac_enabled": true,
+    "audit_logging_enabled": true,
+    "retention_policy_enabled": true,
+    "default_retention_years": 5,
+    "retention_policies": {
+      "raw_data": {
+        "permanent": 999,
+        "long_term": 7,
+        "standard": 5,
+        "short_term": 2,
+        "temporary": 0.25
+      },
+      "processed_data": {
+        "permanent": 999,
+        "long_term": 7,
+        "standard": 5,
+        "short_term": 2,
+        "temporary": 0.25
+      },
+      "cache": {
+        "permanent": 2,
+        "long_term": 1,
+        "standard": 0.5,
+        "short_term": 0.25,
+        "temporary": 0.08
+      },
+      "logs": {
+        "permanent": 7,
+        "long_term": 3,
+        "standard": 1,
+        "short_term": 0.25,
+        "temporary": 0.08
+      }
+    }
+  },
+  
+  "data_products": {
+    "production": {
+      "id": "production_data_product",
+      "name": "Electricity Production by Source",
+      "domain": "production",
+      "owner": "Energy Statistics Team",
+      "classification": "internal",
+      "sla": {
+        "availability_pct": 99.5,
+        "response_time_ms": 500,
+        "data_freshness_days": 30
+      }
+    },
+    "consumption": {
+      "id": "consumption_data_product",
+      "name": "Energy Consumption by Sector",
+      "domain": "consumption",
+      "owner": "Energy Demand Team",
+      "classification": "internal",
+      "sla": {
+        "availability_pct": 99.5,
+        "response_time_ms": 500,
+        "data_freshness_days": 30
+      }
+    },
+    "emissions": {
+      "id": "emissions_data_product",
+      "name": "Gas Emissions by Source and Sector",
+      "domain": "emissions",
+      "owner": "Environmental Monitoring Team",
+      "classification": "confidential",
+      "sla": {
+        "availability_pct": 99.5,
+        "response_time_ms": 500,
+        "data_freshness_days": 30
+      }
+    }
+  },
+  
+  "quality_metrics": {
+    "completeness_threshold": 80,
+    "schema_validation": true,
+    "duplicate_detection": true,
+    "range_validation": true,
+    "type_validation": true,
+    "null_handling": "strict"
+  },
+  
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "files": {
+      "general": "logs/datamesh.log",
+      "api": "logs/api.log",
+      "audit": "logs/audit.log",
+      "errors": "logs/errors.log"
+    },
+    "retention_days": 90
+  },
+  
+  "database": {
+    "audit_db": {
+      "type": "sqlite",
+      "path": "platform/governance/audit.db"
+    },
+    "metadata_db": {
+      "type": "sqlite",
+      "path": "platform/catalog/metadata.db"
+    }
+  },
+  
+  "security": {
+    "cors_enabled": true,
+    "cors_origins": ["*"],
+    "rate_limiting_enabled": true,
+    "rate_limit_requests": 1000,
+    "rate_limit_period_seconds": 3600,
+    "authentication_required": true,
+    "encryption_enabled": false
+  },
+  
+  "features": {
+    "api_enabled": true,
+    "monitoring_enabled": true,
+    "governance_enabled": true,
+    "dashboard_enabled": true,
+    "sparql_enabled": false,
+    "webhook_notifications": false,
+    "email_notifications": false,
+    "slack_notifications": false
+  },
+  
+  "paths": {
+    "project_root": ".",
+    "domains": "./domains",
+    "platform": "./platform",
+    "consumers": "./consumers",
+    "data": "./data",
+    "logs": "./logs",
+    "backups": "./backups"
+  },
+  
+  "performance": {
+    "cache_enabled": true,
+    "cache_ttl_seconds": 3600,
+    "batch_size": 1000,
+    "timeout_seconds": 30,
+    "max_connections": 100
+  },
+  
+  "deployment": {
+    "environment": "docker",
+    "docker_image": "ceeds-data-mesh:1.0.0",
+    "health_check_interval": 30,
+    "graceful_shutdown_timeout": 30
+  }
+}

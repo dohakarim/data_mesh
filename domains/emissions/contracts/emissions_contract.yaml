@@ -1,0 +1,91 @@
+---
+# Data Product Contract - Gas Emissions Domain
+# CEEDS Data Mesh Implementation
+
+metadata:
+  id: "dp-emissions-gas-001"
+  name: "Gas Emissions by Source Sector"
+  domain: "Emissions"
+  owner: "Emissions Domain Team"
+  version: "1.0.0"
+  created: "2025-01-06"
+  status: "active"
+
+description: |
+  Greenhouse gas emissions data by economic sector across EU countries.
+  Gases covered: CO₂, CH₄, N₂O
+  Granularity: Annual, Country level
+  Temporal range: 1990-2023
+
+interface:
+  format: "CSV/Parquet"
+  location: "domains/emissions/data/processed/"
+  
+schema:
+  columns:
+    - name: "country"
+      type: "string"
+      description: "ISO 2-letter country code"
+      example: "IT"
+      
+    - name: "year"
+      type: "integer"
+      description: "Year of measurement"
+      example: 2023
+      
+    - name: "airpol"
+      type: "string"
+      description: "Air pollutant / Gas type"
+      enum: ["CO2", "CH4", "N2O"]
+      example: "CO2"
+      
+    - name: "src_crf"
+      type: "string"
+      description: "Emissions source sector (CRF classification)"
+      example: "CRF1"
+      
+    - name: "value"
+      type: "float"
+      description: "Emissions volume"
+      unit: "MIO_T"
+      
+    - name: "unit"
+      type: "string"
+      description: "Unit of measurement"
+      example: "MIO_T"
+
+quality:
+  completeness_threshold: 90.0  # %
+  freshness_days: 365
+  accuracy_methods:
+    - UNFCCC_standards
+    - inventory_reconciliation
+
+temporal:
+  frequency: "Annual"
+  earliest_year: 1990
+  latest_year: 2023
+  update_cadence: "Yearly"
+
+spatial:
+  geographic_coverage:
+    - "EU27"
+    - "EFTA countries"
+  level: "Country"
+
+access:
+  license: "CC-BY-4.0"
+  conditions: "Open Data"
+  api_endpoint: "http://localhost:8003/api/emissions"
+
+dependencies:
+  - None
+
+related_products:
+  - "dp-production-energy-001"
+  - "dp-consumption-energy-001"
+
+lineage:
+  source: "Eurostat - Air Emissions Inventories"
+  transformation: "ETL Pipeline in pipelines/transform.py"
+  last_updated: "2024-12-31"

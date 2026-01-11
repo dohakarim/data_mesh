@@ -1,0 +1,339 @@
+# CEEDS Data Mesh - Configuration File
+# Central configuration for all domains and platform services
+
+project:
+  name: "CEEDS Data Mesh"
+  version: "1.0.0"
+  description: "Common European Energy Data Space - Decentralized Energy Transition Monitoring"
+  created: "2025-01-06"
+  status: "active"
+
+# ============================================================================
+# DOMAIN CONFIGURATIONS
+# ============================================================================
+
+domains:
+  
+  production:
+    name: "Energy Production"
+    description: "Electricity generation by energy source"
+    owner: "Production Domain Team"
+    owner_email: "production-team@ceeds.eu"
+    path: "domains/production"
+    
+    contract:
+      file: "contracts/production_contract.yaml"
+      version: "1.0.0"
+      
+    data:
+      raw_location: "data/raw/"
+      processed_location: "data/processed/"
+      format: ["CSV", "Parquet"]
+      
+    pipeline:
+      module: "production.pipelines.transform"
+      class: "ProductionETLPipeline"
+      schedule: "daily"
+      
+    quality:
+      completeness_threshold: 85
+      freshness_days: 365
+      monitoring_enabled: true
+      
+    api:
+      enabled: true
+      port: 8001
+      base_url: "http://localhost:8001/api/production"
+      
+  
+  consumption:
+    name: "Energy Consumption"
+    description: "Final energy consumption by economic sector"
+    owner: "Consumption Domain Team"
+    owner_email: "consumption-team@ceeds.eu"
+    path: "domains/consumption"
+    
+    contract:
+      file: "contracts/consumption_contract.yaml"
+      version: "1.0.0"
+      
+    data:
+      raw_location: "data/raw/"
+      processed_location: "data/processed/"
+      format: ["CSV", "Parquet"]
+      
+    pipeline:
+      module: "consumption.pipelines.transform"
+      class: "ConsumptionETLPipeline"
+      schedule: "daily"
+      
+    quality:
+      completeness_threshold: 80
+      freshness_days: 365
+      monitoring_enabled: true
+      
+    api:
+      enabled: true
+      port: 8002
+      base_url: "http://localhost:8002/api/consumption"
+      
+
+  emissions:
+    name: "Gas Emissions"
+    description: "Greenhouse gas emissions by economic sector"
+    owner: "Emissions Domain Team"
+    owner_email: "emissions-team@ceeds.eu"
+    path: "domains/emissions"
+    
+    contract:
+      file: "contracts/emissions_contract.yaml"
+      version: "1.0.0"
+      
+    data:
+      raw_location: "data/raw/"
+      processed_location: "data/processed/"
+      format: ["CSV", "Parquet"]
+      
+    pipeline:
+      module: "emissions.pipelines.transform"
+      class: "EmissionsETLPipeline"
+      schedule: "daily"
+      
+    quality:
+      completeness_threshold: 90
+      freshness_days: 365
+      monitoring_enabled: true
+      
+    api:
+      enabled: true
+      port: 8003
+      base_url: "http://localhost:8003/api/emissions"
+
+
+# ============================================================================
+# PLATFORM CONFIGURATION
+# ============================================================================
+
+platform:
+  
+  catalog:
+    enabled: true
+    location: "platform/catalog/"
+    registry_file: "catalog.json"
+    format: "DCAT-JSON"
+    auto_registration: true
+    
+  semantic:
+    enabled: true
+    location: "platform/semantic/"
+    ontology_file: "ontology.ttl"
+    format: "RDF/Turtle"
+    sparql_endpoint: "http://localhost:3030/ceeds"
+    
+  monitoring:
+    enabled: true
+    location: "platform/monitoring/"
+    metrics:
+      - data_freshness
+      - completeness
+      - quality_score
+      - api_availability
+    alert_threshold: 80  # Health score below this triggers alert
+    check_frequency_minutes: 60
+    
+  security:
+    authentication: "none"  # Can be extended with OAuth2
+    encryption: false
+    audit_logging: true
+
+
+# ============================================================================
+# DATA SOURCES
+# ============================================================================
+
+data_sources:
+  
+  eurostat:
+    name: "Eurostat"
+    base_url: "https://ec.europa.eu/eurostat"
+    format: "TSV"
+    encoding: "UTF-8"
+    
+    datasets:
+      - name: "Energy Balance Sheets"
+        code: "NRGY_BAL_S"
+        domain: "production"
+        
+      - name: "Final Energy Consumption"
+        code: "NRGY_FC_E"
+        domain: "consumption"
+        
+      - name: "Air Emission Inventories"
+        code: "ENV_AIR_EMI"
+        domain: "emissions"
+
+
+# ============================================================================
+# CONSUMERS CONFIGURATION
+# ============================================================================
+
+consumers:
+  
+  analysis:
+    name: "Energy Transition Analysis"
+    location: "consumers/analysis/"
+    enabled: true
+    
+    use_cases:
+      - "Renewable Energy Tracking"
+      - "Emissions Reduction Monitoring"
+      - "Sector-Based Decarbonization"
+      - "Country Comparison"
+    
+    scheduled_reports:
+      - name: "Monthly Energy Transition Report"
+        frequency: "monthly"
+        format: "PDF"
+        
+      - name: "Quarterly Emissions Update"
+        frequency: "quarterly"
+        format: "JSON, CSV"
+
+
+# ============================================================================
+# LOGGING AND MONITORING
+# ============================================================================
+
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  handlers:
+    console:
+      enabled: true
+      level: "INFO"
+      
+    file:
+      enabled: true
+      location: "logs/"
+      level: "DEBUG"
+      retention_days: 30
+
+
+# ============================================================================
+# ETL EXECUTION CONFIGURATION
+# ============================================================================
+
+etl:
+  execution_mode: "sequential"  # Can be "sequential" or "parallel"
+  
+  production_domain:
+    enabled: true
+    raw_file: "Production d'électricité par source.tsv"
+    output_name: "production_data_product"
+    
+  consumption_domain:
+    enabled: true
+    raw_files:
+      - "energy consumption in industry.tsv"
+      - "energy consumption in services.tsv"
+      - "energy consumption in transport.tsv"
+    output_name: "consumption_data_product"
+    
+  emissions_domain:
+    enabled: true
+    raw_file: "gas emissions by source sector.tsv"
+    output_name: "emissions_data_product"
+
+
+# ============================================================================
+# QUALITY STANDARDS
+# ============================================================================
+
+quality_standards:
+  
+  completeness:
+    production: 85
+    consumption: 80
+    emissions: 90
+    
+  accuracy:
+    production: "statistical_validation"
+    consumption: "sector_benchmarking"
+    emissions: "UNFCCC_standards"
+    
+  timeliness:
+    expected_update_frequency: "yearly"
+    acceptable_latency_days: 365
+
+
+# ============================================================================
+# SEMANTIC CONFIGURATION
+# ============================================================================
+
+semantic:
+  ontology_namespace: "http://ceeds.eu/ontology#"
+  
+  key_concepts:
+    - name: "EnergyProduction"
+      uri: "ceeds:EnergyProduction"
+      
+    - name: "EnergyConsumption"
+      uri: "ceeds:EnergyConsumption"
+      
+    - name: "GasEmission"
+      uri: "ceeds:GasEmission"
+  
+  properties:
+    - name: "hasValue"
+      domain: "ceeds:EnergyMeasurement"
+      range: "xsd:float"
+      
+    - name: "inCountry"
+      domain: "ceeds:EnergyMeasurement"
+      range: "ceeds:Country"
+      
+    - name: "inYear"
+      domain: "ceeds:EnergyMeasurement"
+      range: "ceeds:Year"
+
+
+# ============================================================================
+# DEPLOYMENT SETTINGS
+# ============================================================================
+
+deployment:
+  environment: "development"  # development, staging, production
+  
+  paths:
+    project_root: "."
+    data_root: "domains/"
+    platform_root: "platform/"
+    consumers_root: "consumers/"
+    logs_root: "logs/"
+    
+  database:
+    type: "file-based"  # Can extend with PostgreSQL, MongoDB, etc.
+    location: "data/"
+
+
+# ============================================================================
+# GOVERNANCE & COMPLIANCE
+# ============================================================================
+
+governance:
+  
+  data_licensing:
+    default: "CC-BY-4.0"
+    open_access: true
+    
+  compliance_standards:
+    - "GDPR"
+    - "UNFCCC CRF Reporting"
+    - "Eurostat Data Quality Framework"
+    - "DCAT Metadata Standard"
+  
+  data_retention:
+    processed_data_years: 30
+    logs_retention_days: 90
+    backups_retention_copies: 3

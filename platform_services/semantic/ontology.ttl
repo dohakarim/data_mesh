@@ -1,0 +1,294 @@
+# CEEDS Data Mesh - RDF Ontology
+# Semantic Layer for Energy Transition Data
+
+@prefix ceeds: <http://ceeds.eu/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# ============================================================================
+# 1. CORE CLASSES - Energy and Environment Measurements
+# ============================================================================
+
+ceeds:EnergyMeasurement
+  a rdfs:Class ;
+  rdfs:label "Energy Measurement"@en ;
+  rdfs:comment "Base class for all energy-related measurements" ;
+  rdfs:isDefinedBy <http://ceeds.eu/ontology> .
+
+ceeds:EnergyProduction
+  a rdfs:Class ;
+  rdfs:subClassOf ceeds:EnergyMeasurement ;
+  rdfs:label "Energy Production"@en ;
+  rdfs:comment "Electricity generation by energy source" ;
+  rdfs:seeAlso <http://dbpedia.org/resource/Electricity_generation> .
+
+ceeds:EnergyConsumption
+  a rdfs:Class ;
+  rdfs:subClassOf ceeds:EnergyMeasurement ;
+  rdfs:label "Energy Consumption"@en ;
+  rdfs:comment "Final energy consumption by economic sector" ;
+  rdfs:seeAlso <http://dbpedia.org/resource/Energy_consumption> .
+
+ceeds:GasEmission
+  a rdfs:Class ;
+  rdfs:subClassOf ceeds:EnergyMeasurement ;
+  rdfs:label "Gas Emission"@en ;
+  rdfs:comment "Greenhouse gas emissions by sector" ;
+  rdfs:seeAlso <http://dbpedia.org/resource/Greenhouse_gas> .
+
+# ============================================================================
+# 2. GEOGRAPHIC AND TEMPORAL ENTITIES
+# ============================================================================
+
+ceeds:Country
+  a rdfs:Class ;
+  rdfs:label "Country"@en ;
+  rdfs:comment "Geographic entity representing a national territory" ;
+  rdfs:seeAlso <http://dbpedia.org/ontology/Country> .
+
+ceeds:EUMemberState
+  a rdfs:Class ;
+  rdfs:subClassOf ceeds:Country ;
+  rdfs:label "EU Member State"@en ;
+  rdfs:comment "Member state of the European Union" .
+
+ceeds:TimePeriod
+  a rdfs:Class ;
+  rdfs:label "Time Period"@en ;
+  rdfs:comment "Temporal dimension for measurements" .
+
+ceeds:Year
+  a rdfs:Class ;
+  rdfs:subClassOf ceeds:TimePeriod ;
+  rdfs:label "Year"@en ;
+  rdfs:comment "Annual time period" .
+
+# ============================================================================
+# 3. ENERGY SOURCE CLASSIFICATION
+# ============================================================================
+
+ceeds:EnergySource
+  a rdfs:Class ;
+  rdfs:label "Energy Source"@en ;
+  rdfs:comment "Type or source of energy" .
+
+ceeds:RenewableSource
+  a rdfs:Class ;
+  rdfs:subClassOf ceeds:EnergySource ;
+  rdfs:label "Renewable Energy Source"@en .
+
+ceeds:NonRenewableSource
+  a rdfs:Class ;
+  rdfs:subClassOf ceeds:EnergySource ;
+  rdfs:label "Non-renewable Energy Source"@en .
+
+# Specific sources
+ceeds:SolarEnergy
+  a ceeds:RenewableSource ;
+  rdfs:label "Solar Energy"@en ;
+  rdfs:seeAlso <http://dbpedia.org/resource/Solar_energy> .
+
+ceeds:WindEnergy
+  a ceeds:RenewableSource ;
+  rdfs:label "Wind Energy"@en ;
+  rdfs:seeAlso <http://dbpedia.org/resource/Wind_power> .
+
+ceeds:HydroEnergy
+  a ceeds:RenewableSource ;
+  rdfs:label "Hydroelectric Energy"@en ;
+  rdfs:seeAlso <http://dbpedia.org/resource/Hydropower> .
+
+ceeds:BiomassEnergy
+  a ceeds:RenewableSource ;
+  rdfs:label "Biomass Energy"@en ;
+  rdfs:seeAlso <http://dbpedia.org/resource/Biomass> .
+
+ceeds:NaturalGas
+  a ceeds:NonRenewableSource ;
+  rdfs:label "Natural Gas"@en ;
+  rdfs:seeAlso <http://dbpedia.org/resource/Natural_gas> .
+
+ceeds:Coal
+  a ceeds:NonRenewableSource ;
+  rdfs:label "Coal"@en ;
+  rdfs:seeAlso <http://dbpedia.org/resource/Coal> .
+
+ceeds:Nuclear
+  a ceeds:NonRenewableSource ;
+  rdfs:label "Nuclear Energy"@en ;
+  rdfs:seeAlso <http://dbpedia.org/resource/Nuclear_power> .
+
+# ============================================================================
+# 4. ECONOMIC SECTORS
+# ============================================================================
+
+ceeds:Sector
+  a rdfs:Class ;
+  rdfs:label "Economic Sector"@en ;
+  rdfs:comment "Classification of economic activities" .
+
+ceeds:IndustrySector
+  a ceeds:Sector ;
+  rdfs:label "Industry"@en ;
+  rdfs:seeAlso <http://dbpedia.org/resource/Industry> .
+
+ceeds:ServicesSector
+  a ceeds:Sector ;
+  rdfs:label "Services"@en ;
+  rdfs:comment "Commercial and public services" .
+
+ceeds:TransportSector
+  a ceeds:Sector ;
+  rdfs:label "Transport"@en ;
+  rdfs:seeAlso <http://dbpedia.org/resource/Transport> .
+
+# ============================================================================
+# 5. POLLUTANTS AND GASES
+# ============================================================================
+
+ceeds:Pollutant
+  a rdfs:Class ;
+  rdfs:label "Air Pollutant"@en ;
+  rdfs:comment "Substance affecting air quality and climate" .
+
+ceeds:CarbonDioxide
+  a ceeds:Pollutant ;
+  rdfs:label "Carbon Dioxide (CO₂)"@en ;
+  rdfs:seeAlso <http://dbpedia.org/resource/Carbon_dioxide> .
+
+ceeds:Methane
+  a ceeds:Pollutant ;
+  rdfs:label "Methane (CH₄)"@en ;
+  rdfs:seeAlso <http://dbpedia.org/resource/Methane> .
+
+ceeds:NitrousOxide
+  a ceeds:Pollutant ;
+  rdfs:label "Nitrous Oxide (N₂O)"@en ;
+  rdfs:seeAlso <http://dbpedia.org/resource/Nitrous_oxide> .
+
+# ============================================================================
+# 6. OBJECT PROPERTIES (Relations)
+# ============================================================================
+
+ceeds:inCountry
+  a rdf:Property ;
+  rdfs:label "in Country"@en ;
+  rdfs:domain ceeds:EnergyMeasurement ;
+  rdfs:range ceeds:Country ;
+  rdfs:comment "Geographic location of measurement" .
+
+ceeds:inYear
+  a rdf:Property ;
+  rdfs:label "in Year"@en ;
+  rdfs:domain ceeds:EnergyMeasurement ;
+  rdfs:range ceeds:Year ;
+  rdfs:comment "Temporal reference of measurement" .
+
+ceeds:inSector
+  a rdf:Property ;
+  rdfs:label "in Sector"@en ;
+  rdfs:domain ceeds:EnergyConsumption ;
+  rdfs:range ceeds:Sector ;
+  rdfs:comment "Economic sector of consumption" .
+
+ceeds:fromSource
+  a rdf:Property ;
+  rdfs:label "from Source"@en ;
+  rdfs:domain ceeds:EnergyProduction ;
+  rdfs:range ceeds:EnergySource ;
+  rdfs:comment "Energy source of production" .
+
+ceeds:ofGasType
+  a rdf:Property ;
+  rdfs:label "of Gas Type"@en ;
+  rdfs:domain ceeds:GasEmission ;
+  rdfs:range ceeds:Pollutant ;
+  rdfs:comment "Type of gas emitted" .
+
+ceeds:relatedToConsumption
+  a rdf:Property ;
+  rdfs:label "related to Consumption"@en ;
+  rdfs:comment "Links emissions or production to consumption patterns" .
+
+ceeds:representsRenewableTransition
+  a rdf:Property ;
+  rdfs:label "represents Renewable Transition"@en ;
+  rdfs:comment "Indicates renewable energy metrics" ;
+  rdfs:domain ceeds:EnergyProduction ;
+  rdfs:range xsd:float .
+
+# ============================================================================
+# 7. DATATYPE PROPERTIES (Attributes)
+# ============================================================================
+
+ceeds:hasValue
+  a rdf:Property ;
+  rdfs:label "has Value"@en ;
+  rdfs:domain ceeds:EnergyMeasurement ;
+  rdfs:range xsd:float ;
+  rdfs:comment "Numeric value of measurement" .
+
+ceeds:hasUnit
+  a rdf:Property ;
+  rdfs:label "has Unit"@en ;
+  rdfs:domain ceeds:EnergyMeasurement ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Unit of measurement (GWH, MIO_T, etc)" .
+
+ceeds:hasQuality
+  a rdf:Property ;
+  rdfs:label "has Quality Score"@en ;
+  rdfs:domain ceeds:EnergyMeasurement ;
+  rdfs:range xsd:float ;
+  rdfs:comment "Data quality assessment (0-100)" .
+
+ceeds:hasYear
+  a rdf:Property ;
+  rdfs:label "has Year"@en ;
+  rdfs:domain ceeds:Year ;
+  rdfs:range xsd:gYear ;
+  rdfs:comment "Year value in ISO 8601 format" .
+
+ceeds:countryCode
+  a rdf:Property ;
+  rdfs:label "Country Code"@en ;
+  rdfs:domain ceeds:Country ;
+  rdfs:range xsd:string ;
+  rdfs:comment "ISO 3166-1 alpha-2 country code" .
+
+# ============================================================================
+# 8. INFERENCE RULES AND CONSTRAINTS
+# ============================================================================
+
+# Rule: If EnergyProduction has RenewableSource, it representsRenewableTransition
+# ceeds:EnergyProduction + ceeds:fromSource + ceeds:RenewableSource 
+#   => ceeds:representsRenewableTransition "true"^^xsd:boolean
+
+# Rule: Emissions are relatedToConsumption via energy mix
+# ceeds:GasEmission + ceeds:inCountry + ceeds:Year
+#   => ceeds:relatedToConsumption ceeds:EnergyConsumption
+
+# ============================================================================
+# 9. DATA PRODUCT INSTANCES
+# ============================================================================
+
+<http://ceeds.eu/datamesh/production/electricity-production>
+  a dcat:Dataset ;
+  dcterms:title "Electricity Production by Source"@en ;
+  dcterms:conformsTo ceeds:EnergyProduction ;
+  dcat:theme "Energy"@en .
+
+<http://ceeds.eu/datamesh/consumption/energy-consumption>
+  a dcat:Dataset ;
+  dcterms:title "Energy Consumption by Sector"@en ;
+  dcterms:conformsTo ceeds:EnergyConsumption ;
+  dcat:theme "Energy"@en .
+
+<http://ceeds.eu/datamesh/emissions/gas-emissions>
+  a dcat:Dataset ;
+  dcterms:title "Gas Emissions by Source Sector"@en ;
+  dcterms:conformsTo ceeds:GasEmission ;
+  dcat:theme "Environment"@en .

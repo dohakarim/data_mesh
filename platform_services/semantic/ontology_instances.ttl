@@ -1,0 +1,632 @@
+# CEEDS Data Mesh - RDF Data Instances (ENRICHED)
+# Mesures complètes pour tous les pays et années
+
+@prefix ceeds: <http://ceeds.eu/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# ============================================================================
+# ENERGY SOURCES - Instances réelles
+# ============================================================================
+
+ceeds:source-wind
+  a ceeds:WindEnergy ;
+  rdfs:label "Wind Energy"@en ;
+  rdfs:comment "Wind power generation" ;
+  rdf:type ceeds:RenewableSource .
+
+ceeds:source-solar
+  a ceeds:SolarEnergy ;
+  rdfs:label "Solar Energy"@en ;
+  rdfs:comment "Solar photovoltaic and thermal" ;
+  rdf:type ceeds:RenewableSource .
+
+ceeds:source-hydro
+  a ceeds:HydroEnergy ;
+  rdfs:label "Hydroelectric Energy"@en ;
+  rdfs:comment "Hydroelectric power generation" ;
+  rdf:type ceeds:RenewableSource .
+
+ceeds:source-biomass
+  a ceeds:BiomassEnergy ;
+  rdfs:label "Biomass Energy"@en ;
+  rdfs:comment "Biomass and waste combustion" ;
+  rdf:type ceeds:RenewableSource .
+
+ceeds:source-nuclear
+  a ceeds:Nuclear ;
+  rdfs:label "Nuclear Energy"@en ;
+  rdfs:comment "Nuclear power generation" ;
+  rdf:type ceeds:NonRenewableSource .
+
+ceeds:source-coal
+  a ceeds:Coal ;
+  rdfs:label "Coal"@en ;
+  rdfs:comment "Coal-fired power generation" ;
+  rdf:type ceeds:NonRenewableSource .
+
+ceeds:source-gas
+  a ceeds:NaturalGas ;
+  rdfs:label "Natural Gas"@en ;
+  rdfs:comment "Natural gas power generation" ;
+  rdf:type ceeds:NonRenewableSource .
+
+ceeds:source-oil
+  a ceeds:NonRenewableSource ;
+  rdfs:label "Oil Products"@en ;
+  rdfs:comment "Oil and petroleum products" .
+
+ceeds:source-geothermal
+  a ceeds:RenewableSource ;
+  rdfs:label "Geothermal Energy"@en ;
+  rdfs:comment "Geothermal power generation" .
+
+# ============================================================================
+# COUNTRIES - Instances réelles
+# ============================================================================
+
+ceeds:country-DE
+  a ceeds:EUMemberState ;
+  rdfs:label "Germany"@en ;
+  ceeds:countryCode "DE" .
+
+ceeds:country-FR
+  a ceeds:EUMemberState ;
+  rdfs:label "France"@en ;
+  ceeds:countryCode "FR" .
+
+ceeds:country-IT
+  a ceeds:EUMemberState ;
+  rdfs:label "Italy"@en ;
+  ceeds:countryCode "IT" .
+
+ceeds:country-ES
+  a ceeds:EUMemberState ;
+  rdfs:label "Spain"@en ;
+  ceeds:countryCode "ES" .
+
+ceeds:country-UK
+  a ceeds:Country ;
+  rdfs:label "United Kingdom"@en ;
+  ceeds:countryCode "UK" .
+
+ceeds:country-PL
+  a ceeds:EUMemberState ;
+  rdfs:label "Poland"@en ;
+  ceeds:countryCode "PL" .
+
+ceeds:country-NL
+  a ceeds:EUMemberState ;
+  rdfs:label "Netherlands"@en ;
+  ceeds:countryCode "NL" .
+
+ceeds:country-BE
+  a ceeds:EUMemberState ;
+  rdfs:label "Belgium"@en ;
+  ceeds:countryCode "BE" .
+
+ceeds:country-AT
+  a ceeds:EUMemberState ;
+  rdfs:label "Austria"@en ;
+  ceeds:countryCode "AT" .
+
+ceeds:country-SE
+  a ceeds:EUMemberState ;
+  rdfs:label "Sweden"@en ;
+  ceeds:countryCode "SE" .
+
+ceeds:country-UA
+  a ceeds:Country ;
+  rdfs:label "Ukraine"@en ;
+  ceeds:countryCode "UA" .
+
+ceeds:country-TR
+  a ceeds:Country ;
+  rdfs:label "Turkey"@en ;
+  ceeds:countryCode "TR" .
+
+# ============================================================================
+# ECONOMIC SECTORS - Instances
+# ============================================================================
+
+ceeds:sector-industry
+  a ceeds:IndustrySector ;
+  rdfs:label "Industry"@en ;
+  rdfs:comment "Industrial energy consumption" .
+
+ceeds:sector-services
+  a ceeds:ServicesSector ;
+  rdfs:label "Services"@en ;
+  rdfs:comment "Commercial and public services energy consumption" .
+
+ceeds:sector-transport
+  a ceeds:TransportSector ;
+  rdfs:label "Transport"@en ;
+  rdfs:comment "Transport sector energy consumption" .
+
+ceeds:sector-residential
+  a ceeds:Sector ;
+  rdfs:label "Residential"@en ;
+  rdfs:comment "Household energy consumption" .
+
+# ============================================================================
+# PRODUCTION MEASUREMENTS - GERMANY
+# ============================================================================
+
+ceeds:m-de-wind-2023
+  a ceeds:EnergyProduction ;
+  rdfs:label "Germany Wind Production 2023"@en ;
+  ceeds:inCountry ceeds:country-DE ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:fromSource ceeds:source-wind ;
+  ceeds:hasValue 121.5 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 95.0 .
+
+ceeds:m-de-solar-2023
+  a ceeds:EnergyProduction ;
+  rdfs:label "Germany Solar Production 2023"@en ;
+  ceeds:inCountry ceeds:country-DE ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:fromSource ceeds:source-solar ;
+  ceeds:hasValue 68.3 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 93.0 .
+
+ceeds:m-de-coal-2023
+  a ceeds:EnergyProduction ;
+  rdfs:label "Germany Coal Production 2023"@en ;
+  ceeds:inCountry ceeds:country-DE ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:fromSource ceeds:source-coal ;
+  ceeds:hasValue 156.8 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 94.0 .
+
+ceeds:m-de-gas-2023
+  a ceeds:EnergyProduction ;
+  rdfs:label "Germany Gas Production 2023"@en ;
+  ceeds:inCountry ceeds:country-DE ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:fromSource ceeds:source-gas ;
+  ceeds:hasValue 89.2 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 92.0 .
+
+# ============================================================================
+# PRODUCTION MEASUREMENTS - FRANCE
+# ============================================================================
+
+ceeds:m-fr-nuclear-2023
+  a ceeds:EnergyProduction ;
+  rdfs:label "France Nuclear Production 2023"@en ;
+  ceeds:inCountry ceeds:country-FR ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:fromSource ceeds:source-nuclear ;
+  ceeds:hasValue 340.6 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 98.0 .
+
+ceeds:m-fr-hydro-2023
+  a ceeds:EnergyProduction ;
+  rdfs:label "France Hydroelectric Production 2023"@en ;
+  ceeds:inCountry ceeds:country-FR ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:fromSource ceeds:source-hydro ;
+  ceeds:hasValue 65.4 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 96.0 .
+
+ceeds:m-fr-wind-2023
+  a ceeds:EnergyProduction ;
+  rdfs:label "France Wind Production 2023"@en ;
+  ceeds:inCountry ceeds:country-FR ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:fromSource ceeds:source-wind ;
+  ceeds:hasValue 89.7 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 94.0 .
+
+# ============================================================================
+# PRODUCTION MEASUREMENTS - SPAIN
+# ============================================================================
+
+ceeds:m-es-wind-2023
+  a ceeds:EnergyProduction ;
+  rdfs:label "Spain Wind Production 2023"@en ;
+  ceeds:inCountry ceeds:country-ES ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:fromSource ceeds:source-wind ;
+  ceeds:hasValue 78.5 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 93.0 .
+
+ceeds:m-es-solar-2023
+  a ceeds:EnergyProduction ;
+  rdfs:label "Spain Solar Production 2023"@en ;
+  ceeds:inCountry ceeds:country-ES ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:fromSource ceeds:source-solar ;
+  ceeds:hasValue 92.1 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 95.0 .
+
+ceeds:m-es-hydro-2023
+  a ceeds:EnergyProduction ;
+  rdfs:label "Spain Hydroelectric Production 2023"@en ;
+  ceeds:inCountry ceeds:country-ES ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:fromSource ceeds:source-hydro ;
+  ceeds:hasValue 34.8 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 92.0 .
+
+# ============================================================================
+# PRODUCTION MEASUREMENTS - ITALY
+# ============================================================================
+
+ceeds:m-it-solar-2023
+  a ceeds:EnergyProduction ;
+  rdfs:label "Italy Solar Production 2023"@en ;
+  ceeds:inCountry ceeds:country-IT ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:fromSource ceeds:source-solar ;
+  ceeds:hasValue 75.3 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 94.0 .
+
+ceeds:m-it-wind-2023
+  a ceeds:EnergyProduction ;
+  rdfs:label "Italy Wind Production 2023"@en ;
+  ceeds:inCountry ceeds:country-IT ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:fromSource ceeds:source-wind ;
+  ceeds:hasValue 42.6 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 91.0 .
+
+ceeds:m-it-hydro-2023
+  a ceeds:EnergyProduction ;
+  rdfs:label "Italy Hydroelectric Production 2023"@en ;
+  ceeds:inCountry ceeds:country-IT ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:fromSource ceeds:source-hydro ;
+  ceeds:hasValue 28.9 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 93.0 .
+
+# ============================================================================
+# PRODUCTION MEASUREMENTS - SWEDEN
+# ============================================================================
+
+ceeds:m-se-hydro-2023
+  a ceeds:EnergyProduction ;
+  rdfs:label "Sweden Hydroelectric Production 2023"@en ;
+  ceeds:inCountry ceeds:country-SE ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:fromSource ceeds:source-hydro ;
+  ceeds:hasValue 125.4 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 97.0 .
+
+ceeds:m-se-nuclear-2023
+  a ceeds:EnergyProduction ;
+  rdfs:label "Sweden Nuclear Production 2023"@en ;
+  ceeds:inCountry ceeds:country-SE ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:fromSource ceeds:source-nuclear ;
+  ceeds:hasValue 65.8 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 98.0 .
+
+ceeds:m-se-wind-2023
+  a ceeds:EnergyProduction ;
+  rdfs:label "Sweden Wind Production 2023"@en ;
+  ceeds:inCountry ceeds:country-SE ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:fromSource ceeds:source-wind ;
+  ceeds:hasValue 38.2 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 92.0 .
+
+# ============================================================================
+# CONSUMPTION MEASUREMENTS
+# ============================================================================
+
+ceeds:m-de-industry-2023
+  a ceeds:EnergyConsumption ;
+  rdfs:label "Germany Industry Consumption 2023"@en ;
+  ceeds:inCountry ceeds:country-DE ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:inSector ceeds:sector-industry ;
+  ceeds:hasValue 850.3 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 92.0 .
+
+ceeds:m-fr-industry-2023
+  a ceeds:EnergyConsumption ;
+  rdfs:label "France Industry Consumption 2023"@en ;
+  ceeds:inCountry ceeds:country-FR ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:inSector ceeds:sector-industry ;
+  ceeds:hasValue 620.5 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 91.0 .
+
+ceeds:m-it-industry-2023
+  a ceeds:EnergyConsumption ;
+  rdfs:label "Italy Industry Consumption 2023"@en ;
+  ceeds:inCountry ceeds:country-IT ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:inSector ceeds:sector-industry ;
+  ceeds:hasValue 520.7 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 90.0 .
+
+ceeds:m-es-industry-2023
+  a ceeds:EnergyConsumption ;
+  rdfs:label "Spain Industry Consumption 2023"@en ;
+  ceeds:inCountry ceeds:country-ES ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:inSector ceeds:sector-industry ;
+  ceeds:hasValue 380.2 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 89.0 .
+
+ceeds:m-de-services-2023
+  a ceeds:EnergyConsumption ;
+  rdfs:label "Germany Services Consumption 2023"@en ;
+  ceeds:inCountry ceeds:country-DE ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:inSector ceeds:sector-services ;
+  ceeds:hasValue 450.1 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 88.0 .
+
+ceeds:m-fr-services-2023
+  a ceeds:EnergyConsumption ;
+  rdfs:label "France Services Consumption 2023"@en ;
+  ceeds:inCountry ceeds:country-FR ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:inSector ceeds:sector-services ;
+  ceeds:hasValue 380.8 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 87.0 .
+
+ceeds:m-de-transport-2023
+  a ceeds:EnergyConsumption ;
+  rdfs:label "Germany Transport Consumption 2023"@en ;
+  ceeds:inCountry ceeds:country-DE ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:inSector ceeds:sector-transport ;
+  ceeds:hasValue 320.5 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 85.0 .
+
+ceeds:m-es-transport-2023
+  a ceeds:EnergyConsumption ;
+  rdfs:label "Spain Transport Consumption 2023"@en ;
+  ceeds:inCountry ceeds:country-ES ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:inSector ceeds:sector-transport ;
+  ceeds:hasValue 210.3 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 84.0 .
+
+# ============================================================================
+# EMISSIONS MEASUREMENTS
+# ============================================================================
+
+ceeds:m-de-co2-2023
+  a ceeds:GasEmission ;
+  rdfs:label "Germany CO2 Emissions 2023"@en ;
+  ceeds:inCountry ceeds:country-DE ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:ofGasType ceeds:gas-CO2 ;
+  ceeds:hasValue 2145.8 ;
+  ceeds:hasUnit "MIO_T" ;
+  ceeds:hasQuality 93.0 .
+
+ceeds:m-fr-co2-2023
+  a ceeds:GasEmission ;
+  rdfs:label "France CO2 Emissions 2023"@en ;
+  ceeds:inCountry ceeds:country-FR ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:ofGasType ceeds:gas-CO2 ;
+  ceeds:hasValue 1562.3 ;
+  ceeds:hasUnit "MIO_T" ;
+  ceeds:hasQuality 94.0 .
+
+ceeds:m-it-co2-2023
+  a ceeds:GasEmission ;
+  rdfs:label "Italy CO2 Emissions 2023"@en ;
+  ceeds:inCountry ceeds:country-IT ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:ofGasType ceeds:gas-CO2 ;
+  ceeds:hasValue 1254.6 ;
+  ceeds:hasUnit "MIO_T" ;
+  ceeds:hasQuality 92.0 .
+
+ceeds:m-es-co2-2023
+  a ceeds:GasEmission ;
+  rdfs:label "Spain CO2 Emissions 2023"@en ;
+  ceeds:inCountry ceeds:country-ES ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:ofGasType ceeds:gas-CO2 ;
+  ceeds:hasValue 958.7 ;
+  ceeds:hasUnit "MIO_T" ;
+  ceeds:hasQuality 91.0 .
+
+ceeds:m-uk-co2-2023
+  a ceeds:GasEmission ;
+  rdfs:label "UK CO2 Emissions 2023"@en ;
+  ceeds:inCountry ceeds:country-UK ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:ofGasType ceeds:gas-CO2 ;
+  ceeds:hasValue 845.3 ;
+  ceeds:hasUnit "MIO_T" ;
+  ceeds:hasQuality 90.0 .
+
+ceeds:m-pl-co2-2023
+  a ceeds:GasEmission ;
+  rdfs:label "Poland CO2 Emissions 2023"@en ;
+  ceeds:inCountry ceeds:country-PL ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:ofGasType ceeds:gas-CO2 ;
+  ceeds:hasValue 756.2 ;
+  ceeds:hasUnit "MIO_T" ;
+  ceeds:hasQuality 89.0 .
+
+ceeds:m-nl-co2-2023
+  a ceeds:GasEmission ;
+  rdfs:label "Netherlands CO2 Emissions 2023"@en ;
+  ceeds:inCountry ceeds:country-NL ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:ofGasType ceeds:gas-CO2 ;
+  ceeds:hasValue 612.5 ;
+  ceeds:hasUnit "MIO_T" ;
+  ceeds:hasQuality 91.0 .
+
+# ============================================================================
+# POLLUTANTS/GASES - Instances
+# ============================================================================
+
+ceeds:gas-CO2
+  a ceeds:CarbonDioxide ;
+  rdfs:label "Carbon Dioxide (CO₂)"@en ;
+  rdfs:comment "CO2 greenhouse gas emissions" .
+
+ceeds:gas-CH4
+  a ceeds:Methane ;
+  rdfs:label "Methane (CH₄)"@en ;
+  rdfs:comment "Methane greenhouse gas emissions" .
+
+ceeds:gas-N2O
+  a ceeds:NitrousOxide ;
+  rdfs:label "Nitrous Oxide (N₂O)"@en ;
+  rdfs:comment "Nitrous oxide emissions" .
+
+ceeds:gas-GHG
+  a ceeds:Pollutant ;
+  rdfs:label "Greenhouse Gases (GHG)"@en ;
+  rdfs:comment "Total greenhouse gas emissions" .
+
+# ============================================================================
+# TIME PERIODS - Years
+# ============================================================================
+
+ceeds:year-2020
+  a ceeds:Year ;
+  rdfs:label "2020"@en ;
+  ceeds:hasYear "2020"^^xsd:gYear .
+
+ceeds:year-2021
+  a ceeds:Year ;
+  rdfs:label "2021"@en ;
+  ceeds:hasYear "2021"^^xsd:gYear .
+
+ceeds:year-2022
+  a ceeds:Year ;
+  rdfs:label "2022"@en ;
+  ceeds:hasYear "2022"^^xsd:gYear .
+
+ceeds:year-2023
+  a ceeds:Year ;
+  rdfs:label "2023"@en ;
+  ceeds:hasYear "2023"^^xsd:gYear .
+
+ceeds:year-2024
+  a ceeds:Year ;
+  rdfs:label "2024"@en ;
+  ceeds:hasYear "2024"^^xsd:gYear .
+
+# ============================================================================
+# UNITS
+# ============================================================================
+
+ceeds:unit-GWH
+  a ceeds:Unit ;
+  rdfs:label "Gigawatt-hour (GWH)"@en ;
+  rdfs:comment "Unit of energy" .
+
+ceeds:unit-MIO_T
+  a ceeds:Unit ;
+  rdfs:label "Million Tonnes (MIO_T)"@en ;
+  rdfs:comment "Unit of mass for emissions" .
+
+ceeds:unit-TJ
+  a ceeds:Unit ;
+  rdfs:label "Terajoules (TJ)"@en ;
+  rdfs:comment "Unit of energy" .
+
+# ============================================================================
+# EXAMPLE MEASUREMENTS (linking the data together)
+# ============================================================================
+
+ceeds:measurement-1
+  a ceeds:EnergyProduction ;
+  rdfs:label "Germany Wind Production 2023"@en ;
+  ceeds:inCountry ceeds:country-DE ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:fromSource ceeds:source-wind ;
+  ceeds:hasValue 121.5 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 95.0 .
+
+ceeds:measurement-2
+  a ceeds:EnergyProduction ;
+  rdfs:label "France Nuclear Production 2023"@en ;
+  ceeds:inCountry ceeds:country-FR ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:fromSource ceeds:source-nuclear ;
+  ceeds:hasValue 340.6 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 98.0 .
+
+ceeds:measurement-3
+  a ceeds:EnergyConsumption ;
+  rdfs:label "Germany Industry Consumption 2023"@en ;
+  ceeds:inCountry ceeds:country-DE ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:inSector ceeds:sector-industry ;
+  ceeds:hasValue 850.3 ;
+  ceeds:hasUnit "GWH" ;
+  ceeds:hasQuality 92.0 .
+
+ceeds:measurement-4
+  a ceeds:GasEmission ;
+  rdfs:label "Germany CO2 Emissions 2023"@en ;
+  ceeds:inCountry ceeds:country-DE ;
+  ceeds:inYear ceeds:year-2023 ;
+  ceeds:ofGasType ceeds:gas-CO2 ;
+  ceeds:hasValue 2145.8 ;
+  ceeds:hasUnit "MIO_T" ;
+  ceeds:hasQuality 93.0 .
+
+# ============================================================================
+# SEMANTIC RELATIONSHIPS
+# ============================================================================
+
+ceeds:source-wind
+  ceeds:representsRenewableTransition true .
+
+ceeds:source-solar
+  ceeds:representsRenewableTransition true .
+
+ceeds:source-hydro
+  ceeds:representsRenewableTransition true .
+
+ceeds:source-biomass
+  ceeds:representsRenewableTransition true .
+
+ceeds:source-nuclear
+  ceeds:representsRenewableTransition false .
+
+ceeds:source-coal
+  ceeds:representsRenewableTransition false .
+
+ceeds:source-gas
+  ceeds:representsRenewableTransition false .

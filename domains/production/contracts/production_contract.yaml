@@ -1,0 +1,85 @@
+---
+# Data Product Contract - Energy Production Domain
+# CEEDS Data Mesh Implementation
+
+metadata:
+  id: "dp-production-energy-001"
+  name: "Energy Production by Source"
+  domain: "Production"
+  owner: "Production Domain Team"
+  version: "1.0.0"
+  created: "2025-01-06"
+  status: "active"
+
+description: |
+  Electricity generation data by energy source across EU countries.
+  Sources include: Solar, Wind, Hydro, Natural Gas, Biomass, Nuclear, Coal.
+  Granularity: Annual, Country level
+  Temporal range: 1990-2023
+
+interface:
+  format: "CSV/Parquet"
+  location: "domains/production/data/processed/"
+  
+schema:
+  columns:
+    - name: "country"
+      type: "string"
+      description: "ISO 2-letter country code"
+      example: "FR"
+      
+    - name: "year"
+      type: "integer"
+      description: "Year of measurement"
+      example: 2023
+      
+    - name: "siec"
+      type: "string"
+      description: "Energy source classification code"
+      example: "E7000" # Solar
+      
+    - name: "value"
+      type: "float"
+      description: "Production volume"
+      unit: "GWH"
+      
+    - name: "unit"
+      type: "string"
+      description: "Unit of measurement"
+      example: "GWH"
+
+quality:
+  completeness_threshold: 85.0  # %
+  freshness_days: 365
+  accuracy_methods:
+    - statistical_validation
+    - cross_domain_checks
+
+temporal:
+  frequency: "Annual"
+  earliest_year: 1990
+  latest_year: 2023
+  update_cadence: "Yearly"
+
+spatial:
+  geographic_coverage:
+    - "EU27"
+    - "Member States"
+  level: "Country"
+
+access:
+  license: "CC-BY-4.0"
+  conditions: "Open Data"
+  api_endpoint: "http://localhost:8001/api/production"
+
+dependencies:
+  - None
+
+related_products:
+  - "dp-consumption-energy-001"
+  - "dp-emissions-gas-001"
+
+lineage:
+  source: "Eurostat - Energy Balance Sheets"
+  transformation: "ETL Pipeline in pipelines/transform.py"
+  last_updated: "2024-12-31"

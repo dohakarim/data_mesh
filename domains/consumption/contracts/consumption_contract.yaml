@@ -1,0 +1,95 @@
+---
+# Data Product Contract - Energy Consumption Domain
+# CEEDS Data Mesh Implementation
+
+metadata:
+  id: "dp-consumption-energy-001"
+  name: "Energy Consumption by Sector"
+  domain: "Consumption"
+  owner: "Consumption Domain Team"
+  version: "1.0.0"
+  created: "2025-01-06"
+  status: "active"
+
+description: |
+  Final energy consumption data by sector across EU countries.
+  Sectors covered: Industry, Services, Transport
+  Granularity: Annual, Country level
+  Temporal range: 2017-2023
+
+interface:
+  format: "CSV/Parquet"
+  location: "domains/consumption/data/processed/"
+  
+schema:
+  columns:
+    - name: "country"
+      type: "string"
+      description: "ISO 2-letter country code"
+      example: "DE"
+      
+    - name: "year"
+      type: "integer"
+      description: "Year of measurement"
+      example: 2023
+      
+    - name: "sector"
+      type: "string"
+      description: "Economic sector"
+      enum: ["Industry", "Services", "Transport"]
+      
+    - name: "nace_r2"
+      type: "string"
+      description: "NACE classification code"
+      example: "B07-B09_X_EPRD"
+      
+    - name: "siec"
+      type: "string"
+      description: "Energy source classification"
+      example: "E7000"
+      
+    - name: "value"
+      type: "float"
+      description: "Consumption volume"
+      unit: "GWH"
+      
+    - name: "unit"
+      type: "string"
+      description: "Unit of measurement"
+      example: "GWH"
+
+quality:
+  completeness_threshold: 80.0  # %
+  freshness_days: 365
+  accuracy_methods:
+    - statistical_validation
+    - sector_benchmarking
+
+temporal:
+  frequency: "Annual"
+  earliest_year: 2017
+  latest_year: 2023
+  update_cadence: "Yearly"
+
+spatial:
+  geographic_coverage:
+    - "EU27"
+    - "EFTA countries"
+  level: "Country"
+
+access:
+  license: "CC-BY-4.0"
+  conditions: "Open Data"
+  api_endpoint: "http://localhost:8002/api/consumption"
+
+dependencies:
+  - None
+
+related_products:
+  - "dp-production-energy-001"
+  - "dp-emissions-gas-001"
+
+lineage:
+  source: "Eurostat - Final Energy Consumption"
+  transformation: "ETL Pipeline in pipelines/transform.py"
+  last_updated: "2024-12-31"

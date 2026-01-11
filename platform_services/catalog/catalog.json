@@ -1,0 +1,395 @@
+{
+  "catalog": {
+    "version": "1.0.0",
+    "last_updated": "2025-01-06",
+    "total_products": 3,
+    "description": "CEEDS Data Mesh Platform - Data Products Catalog"
+  },
+  
+  "data_products": [
+    {
+      "id": "dp-production-energy-001",
+      "rdf": {
+        "uri": "http://ceeds.eu/datamesh/production/electricity-production",
+        "type": "dcat:Dataset"
+      },
+      "metadata": {
+        "name": "Electricity Production by Source",
+        "domain": "Production",
+        "owner": "Production Domain Team",
+        "contact": "production-team@ceeds.eu",
+        "version": "1.0.0",
+        "status": "active"
+      },
+      "description": {
+        "summary": "Electricity generation data by energy source across EU countries",
+        "detailed": "Comprehensive electricity production dataset covering multiple energy sources: Renewable (Solar, Wind, Hydro, Biomass), Non-renewable (Natural Gas, Coal, Nuclear). Geographic coverage: EU27 + EFTA. Temporal range: 1990-2023 (Annual)."
+      },
+      "interface": {
+        "format": ["CSV", "Parquet"],
+        "location": "domains/production/data/processed/",
+        "files": [
+          "production_data_product.csv",
+          "production_data_product.parquet"
+        ]
+      },
+      "schema": {
+        "columns": [
+          {
+            "name": "country",
+            "type": "string",
+            "required": true,
+            "example": "FR",
+            "description": "ISO 3166-1 alpha-2 country code"
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "required": true,
+            "example": 2023,
+            "description": "Year of production"
+          },
+          {
+            "name": "siec",
+            "type": "string",
+            "required": true,
+            "description": "Energy source code (SIEC classification)"
+          },
+          {
+            "name": "value",
+            "type": "float",
+            "required": true,
+            "unit": "GWH",
+            "description": "Production value in gigawatt-hours"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "required": true,
+            "default": "GWH",
+            "description": "Unit of measurement"
+          },
+          {
+            "name": "freq",
+            "type": "string",
+            "required": true,
+            "default": "A",
+            "description": "Frequency (A=Annual)"
+          }
+        ]
+      },
+      "quality": {
+        "completeness_threshold": 85,
+        "freshness_days": 365,
+        "last_validation": "2024-12-31",
+        "status": "HIGH_QUALITY"
+      },
+      "temporal": {
+        "frequency": "Annual",
+        "start_year": 1990,
+        "end_year": 2023,
+        "update_cadence": "Yearly"
+      },
+      "spatial": {
+        "geographic_coverage": ["EU27", "EFTA"],
+        "level": "Country",
+        "country_count": 35
+      },
+      "access": {
+        "license": "CC-BY-4.0",
+        "openness": "Open Data",
+        "url": "domains/production/data/processed/",
+        "api": {
+          "endpoint": "http://localhost:8001/api/production",
+          "documentation": "domains/production/api/README.md"
+        }
+      },
+      "lineage": {
+        "source": "Eurostat - Energy Balance Sheets (NRGY_BAL_S)",
+        "last_updated": "2024-12-31",
+        "transformation_steps": [
+          "ETL Pipeline: domains/production/pipelines/transform.py",
+          "Data validation and quality checks",
+          "Format conversion (TSV → CSV/Parquet)"
+        ]
+      },
+      "related_products": [
+        "dp-consumption-energy-001",
+        "dp-emissions-gas-001"
+      ]
+    },
+    
+    {
+      "id": "dp-consumption-energy-001",
+      "rdf": {
+        "uri": "http://ceeds.eu/datamesh/consumption/energy-consumption",
+        "type": "dcat:Dataset"
+      },
+      "metadata": {
+        "name": "Energy Consumption by Sector",
+        "domain": "Consumption",
+        "owner": "Consumption Domain Team",
+        "contact": "consumption-team@ceeds.eu",
+        "version": "1.0.0",
+        "status": "active"
+      },
+      "description": {
+        "summary": "Final energy consumption by sector across EU countries",
+        "detailed": "Final energy consumption dataset covering three major economic sectors: Industry (Manufacturing and construction), Services (Commercial and public services), Transport (All transport modes). Geographic coverage: EU27 + EFTA. Temporal range: 2017-2023 (Annual)."
+      },
+      "interface": {
+        "format": ["CSV", "Parquet"],
+        "location": "domains/consumption/data/processed/",
+        "files": [
+          "consumption_data_product.csv",
+          "consumption_data_product.parquet"
+        ]
+      },
+      "schema": {
+        "columns": [
+          {
+            "name": "country",
+            "type": "string",
+            "required": true,
+            "example": "DE",
+            "description": "ISO 3166-1 alpha-2 country code"
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "required": true,
+            "example": 2023,
+            "description": "Year of consumption"
+          },
+          {
+            "name": "sector",
+            "type": "string",
+            "required": true,
+            "enum": ["Industry", "Services", "Transport"],
+            "description": "Economic sector"
+          },
+          {
+            "name": "nace_r2",
+            "type": "string",
+            "required": false,
+            "description": "NACE Rev.2 classification code"
+          },
+          {
+            "name": "siec",
+            "type": "string",
+            "required": true,
+            "description": "Energy source code (SIEC classification)"
+          },
+          {
+            "name": "value",
+            "type": "float",
+            "required": true,
+            "unit": "GWH",
+            "description": "Consumption value in gigawatt-hours"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "required": true,
+            "default": "GWH",
+            "description": "Unit of measurement"
+          },
+          {
+            "name": "freq",
+            "type": "string",
+            "required": true,
+            "default": "A",
+            "description": "Frequency (A=Annual)"
+          }
+        ]
+      },
+      "quality": {
+        "completeness_threshold": 80,
+        "freshness_days": 365,
+        "last_validation": "2024-12-31",
+        "status": "HIGH_QUALITY"
+      },
+      "temporal": {
+        "frequency": "Annual",
+        "start_year": 2017,
+        "end_year": 2023,
+        "update_cadence": "Yearly"
+      },
+      "spatial": {
+        "geographic_coverage": ["EU27", "EFTA"],
+        "level": "Country",
+        "country_count": 35
+      },
+      "access": {
+        "license": "CC-BY-4.0",
+        "openness": "Open Data",
+        "url": "domains/consumption/data/processed/",
+        "api": {
+          "endpoint": "http://localhost:8002/api/consumption",
+          "documentation": "domains/consumption/api/README.md"
+        }
+      },
+      "lineage": {
+        "source": "Eurostat - Final Energy Consumption (NRGY_FC_E)",
+        "last_updated": "2024-12-31",
+        "transformation_steps": [
+          "ETL Pipeline: domains/consumption/pipelines/transform.py",
+          "Multi-sector aggregation",
+          "Format conversion (TSV → CSV/Parquet)"
+        ]
+      },
+      "related_products": [
+        "dp-production-energy-001",
+        "dp-emissions-gas-001"
+      ]
+    },
+    
+    {
+      "id": "dp-emissions-gas-001",
+      "rdf": {
+        "uri": "http://ceeds.eu/datamesh/emissions/gas-emissions",
+        "type": "dcat:Dataset"
+      },
+      "metadata": {
+        "name": "Gas Emissions by Source Sector",
+        "domain": "Emissions",
+        "owner": "Emissions Domain Team",
+        "contact": "emissions-team@ceeds.eu",
+        "version": "1.0.0",
+        "status": "active"
+      },
+      "description": {
+        "summary": "Greenhouse gas emissions by economic sector across EU countries",
+        "detailed": "Comprehensive emissions inventory covering: Pollutants (CO₂, CH₄, N₂O), Sectors (All economic sectors - CRF classification), Geographic coverage: EU27 + EFTA, Temporal range: 1990-2023 (Annual), Compliance: UNFCCC reporting standards."
+      },
+      "interface": {
+        "format": ["CSV", "Parquet"],
+        "location": "domains/emissions/data/processed/",
+        "files": [
+          "emissions_data_product.csv",
+          "emissions_data_product.parquet"
+        ]
+      },
+      "schema": {
+        "columns": [
+          {
+            "name": "country",
+            "type": "string",
+            "required": true,
+            "example": "IT",
+            "description": "ISO 3166-1 alpha-2 country code"
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "required": true,
+            "example": 2023,
+            "description": "Year of emission"
+          },
+          {
+            "name": "airpol",
+            "type": "string",
+            "required": true,
+            "enum": ["CO2", "CH4", "N2O", "HFC", "PFC", "SF6"],
+            "description": "Air pollutant type"
+          },
+          {
+            "name": "src_crf",
+            "type": "string",
+            "required": true,
+            "description": "CRF sector classification code"
+          },
+          {
+            "name": "value",
+            "type": "float",
+            "required": true,
+            "unit": "MIO_T",
+            "description": "Emission value in million tonnes"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "required": true,
+            "default": "MIO_T",
+            "description": "Unit of measurement"
+          },
+          {
+            "name": "freq",
+            "type": "string",
+            "required": true,
+            "default": "A",
+            "description": "Frequency (A=Annual)"
+          }
+        ]
+      },
+      "quality": {
+        "completeness_threshold": 90,
+        "freshness_days": 365,
+        "last_validation": "2024-12-31",
+        "status": "HIGH_QUALITY"
+      },
+      "temporal": {
+        "frequency": "Annual",
+        "start_year": 1990,
+        "end_year": 2023,
+        "update_cadence": "Yearly"
+      },
+      "spatial": {
+        "geographic_coverage": ["EU27", "EFTA"],
+        "level": "Country",
+        "country_count": 35
+      },
+      "access": {
+        "license": "CC-BY-4.0",
+        "openness": "Open Data",
+        "url": "domains/emissions/data/processed/",
+        "api": {
+          "endpoint": "http://localhost:8003/api/emissions",
+          "documentation": "domains/emissions/api/README.md"
+        }
+      },
+      "lineage": {
+        "source": "Eurostat - Air Emission Inventories (ENV_AIR_EMI)",
+        "compliance": "UNFCCC CRF reporting",
+        "last_updated": "2024-12-31",
+        "transformation_steps": [
+          "ETL Pipeline: domains/emissions/pipelines/transform.py",
+          "UNFCCC standard validation",
+          "Format conversion (TSV → CSV/Parquet)"
+        ]
+      },
+      "related_products": [
+        "dp-production-energy-001",
+        "dp-consumption-energy-001"
+      ]
+    }
+  ],
+  
+  "semantic_layer": {
+    "ontology": "platform/semantic/ontology.ttl",
+    "mappings": "platform/semantic/mappings.rdf",
+    "concepts": [
+      {
+        "class": "ceeds:EnergyProduction",
+        "product_id": "dp-production-energy-001"
+      },
+      {
+        "class": "ceeds:EnergyConsumption",
+        "product_id": "dp-consumption-energy-001"
+      },
+      {
+        "class": "ceeds:GasEmission",
+        "product_id": "dp-emissions-gas-001"
+      }
+    ]
+  },
+  
+  "platform_services": {
+    "monitoring": {
+      "path": "platform/monitoring/",
+      "quality_assurance": "platform/monitoring/quality_checks.py"
+    },
+    "metadata_registry": "platform/catalog/catalog.json",
+    "sparql_endpoint": "http://localhost:3030/ceeds/sparql"
+  }
+}
